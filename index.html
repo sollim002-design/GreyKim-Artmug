@@ -128,6 +128,32 @@ a { color: inherit; text-decoration: none; }
 .ad-team-role { display: block; color: var(--ad-text); font-size: 14px; font-weight: 500; line-height: 1.6; }
 .ad-team-detail { display: block; color: var(--ad-mute); font-size: 12px; margin-top: 4px; line-height: 1.6; }
 
+/* ---------- 08 스튜디오 장비 ---------- */
+#gear { background: radial-gradient(ellipse 70% 45% at 100% 0%, rgba(196,165,116,0.07), transparent 72%), var(--ad-bg); }
+.ad-gear-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+.ad-gear-card {
+  grid-column: span 4; min-width: 0; position: relative; overflow: hidden;
+  padding: 24px 26px 26px; border: 1px solid var(--ad-line-hover); border-radius: var(--ad-radius-lg);
+  background: linear-gradient(145deg, rgba(196,165,116,0.055), transparent 48%), var(--ad-card);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.ad-gear-card::before { content: ''; position: absolute; top: 0; left: 26px; width: 46px; height: 2px; background: var(--ad-accent); }
+.ad-gear-card:hover { border-color: rgba(196,165,116,0.4); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.2); }
+.ad-gear-card--wide { grid-column: span 8; }
+.ad-gear-card--monitor { grid-column: 1 / -1; }
+.ad-gear-kicker { display: block; color: var(--ad-accent); font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.ad-gear-card h3 { margin: 9px 0 20px; color: var(--ad-text); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.ad-gear-card ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.ad-gear-card li { padding: 10px 0; border-top: 1px solid var(--ad-line); color: #d6d0c8; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.ad-gear-card--wide > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.ad-gear-rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ad-gear-room { padding: 18px 20px; border: 1px solid var(--ad-line); border-radius: var(--ad-radius); background: rgba(12,11,10,0.45); }
+.ad-gear-room strong { display: block; margin-bottom: 10px; color: var(--ad-accent); font-family: 'Syne', sans-serif; font-size: 11px; letter-spacing: 0.13em; }
+.ad-gear-room span { display: block; color: var(--ad-text); font-size: 13px; line-height: 1.7; }
+.ad-gear-support { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.ad-gear-support div { padding: 11px 4px; border-top: 1px solid var(--ad-line-hover); color: #d6d0c8; font-size: 13px; line-height: 1.6; }
+.ad-gear-support span { display: block; margin-bottom: 2px; color: var(--ad-mute); font-size: 11px; }
+
 /* ---------- 03 포트폴리오 위젯 ---------- */
 .pf-widget { margin-top: 4px; }
 .pf-mode-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -216,7 +242,7 @@ a { color: inherit; text-decoration: none; }
 .ad-faq-a { display: none; padding: 16px 18px; font-size: 13px; color: var(--ad-mute); line-height: 1.85; font-weight: 300; white-space: pre-line; }
 .ad-faq-item.open .ad-faq-a { display: block; }
 
-/* ---------- 08 캘린더 (외부 문서라 직접 스타일링 불가 → 색 반전으로 다크+골드 톤에 맞춤) ---------- */
+/* ---------- 09 캘린더 (외부 문서라 직접 스타일링 불가 → 색 반전으로 다크+골드 톤에 맞춤) ---------- */
 .ad-calendar {
   position: relative; width: 100%; height: 640px; border: 1px solid var(--ad-line);
   border-radius: var(--ad-radius-lg); overflow: hidden; background: var(--ad-card);
@@ -261,7 +287,11 @@ a { color: inherit; text-decoration: none; }
   .ad-sec { padding: 34px 16px; }
   .ad-sec h2 { font-size: 20px; }
   .ad-sec-lead { padding-left: 0; }
-  .ad-about-grid, .ad-team-grid, .ad-modal-videos { grid-template-columns: 1fr; }
+  .ad-about-grid, .ad-team-grid, .ad-gear-grid, .ad-modal-videos { grid-template-columns: 1fr; }
+  .ad-gear-card { grid-column: 1; padding: 22px 20px; }
+  .ad-gear-card::before { left: 20px; }
+  .ad-gear-card--wide > ul, .ad-gear-rooms, .ad-gear-support { grid-template-columns: 1fr; }
+  .ad-gear-card h3 { font-size: 18px; }
   .ad-hero-showcase-item { width: 150px; height: 84px; }
   .pf-mosaic { grid-template-rows: 150px 120px 160px; gap: 8px; }
   .pf-slide-title { font-size: 18px; }
@@ -446,9 +476,81 @@ button.ap-chip.on { background: var(--ad-accent); border-color: var(--ad-accent)
     </div>
   </section>
 
-  <!-- 08 작업 가능 일정 -->
-  <section class="ad-sec gray" id="schedule" data-ad-reveal>
-    <div class="ad-sec-head"><span class="ad-num">08</span><h2>작업 가능 일정</h2></div>
+  <!-- 08 스튜디오 장비 -->
+  <section class="ad-sec gray" id="gear" data-ad-reveal>
+    <div class="ad-sec-head"><span class="ad-num">08</span><h2>스튜디오 장비</h2></div>
+    <p class="ad-sec-lead">녹음과 믹싱에 사용하는 스튜디오 시스템 및 장비 목록입니다.</p>
+    <div class="ad-gear-grid">
+      <div class="ad-gear-card">
+        <span class="ad-gear-kicker">01 / SYSTEM</span>
+        <h3>컴퓨터 · DAW</h3>
+        <ul>
+          <li>Mac Studio</li>
+          <li>MacBook Pro</li>
+          <li>Pro Tools Ultimate</li>
+        </ul>
+      </div>
+      <div class="ad-gear-card ad-gear-card--wide">
+        <span class="ad-gear-kicker">02 / CONNECTIVITY</span>
+        <h3>인터페이스 · 동기화</h3>
+        <ul>
+          <li>Digidesign 192 I/O</li>
+          <li>Focusrite Red 16Line</li>
+          <li>Antelope Audio Orion Studio</li>
+          <li>Digidesign SYNC I/O</li>
+          <li>Magma PCIe Expansion Chassis</li>
+        </ul>
+      </div>
+      <div class="ad-gear-card ad-gear-card--monitor">
+        <span class="ad-gear-kicker">03 / MONITORING</span>
+        <h3>모니터링</h3>
+        <div class="ad-gear-rooms">
+          <div class="ad-gear-room"><strong>A ROOM</strong><span>B&amp;W 705 S3</span><span>Yamaha NS-10M</span></div>
+          <div class="ad-gear-room"><strong>B ROOM</strong><span>Genelec 8341A</span><span>Yamaha NS-10M</span></div>
+          <div class="ad-gear-room"><strong>C ROOM</strong><span>HEDD Type 20</span></div>
+        </div>
+        <div class="ad-gear-support">
+          <div><span>POWER AMPLIFIER</span>Classé CA-150</div>
+          <div><span>CUE SYSTEM</span>Behringer POWERPLAY P16</div>
+        </div>
+      </div>
+      <div class="ad-gear-card">
+        <span class="ad-gear-kicker">04 / MICROPHONES</span>
+        <h3>마이크</h3>
+        <ul>
+          <li>Neumann U 87 Ai</li>
+          <li>AKG C414</li>
+          <li>Warm Audio WA-47</li>
+          <li>Universal Audio Sphere LX</li>
+        </ul>
+      </div>
+      <div class="ad-gear-card">
+        <span class="ad-gear-kicker">05 / PREAMPS</span>
+        <h3>마이크 프리앰프</h3>
+        <ul>
+          <li>SSL PURE DRIVE QUAD</li>
+          <li>Universal Audio 4-710d</li>
+          <li>Universal Audio LA-610 MkII</li>
+          <li>Focusrite OctoPre MkII</li>
+        </ul>
+      </div>
+      <div class="ad-gear-card">
+        <span class="ad-gear-kicker">06 / OUTBOARD</span>
+        <h3>아웃보드</h3>
+        <ul>
+          <li>Warm Audio WA-2A</li>
+          <li>Warm Audio WA76</li>
+          <li>BSS Audio DPR-404</li>
+          <li>JBL/UREI 7110</li>
+          <li>dbx 160SL</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 작업 가능 일정 -->
+  <section class="ad-sec" id="schedule" data-ad-reveal>
+    <div class="ad-sec-head"><span class="ad-num">09</span><h2>작업 가능 일정</h2></div>
     <div class="ad-calendar">
       <iframe src="https://calendar.google.com/calendar/embed?src=selepina1223%40gmail.com&amp;ctz=Asia%2FDili&amp;bgcolor=%23EBEDEF&amp;showTitle=0&amp;showPrint=0&amp;showTz=0" title="작업 가능 일정" frameborder="0" scrolling="no" loading="lazy"></iframe>
     </div>
